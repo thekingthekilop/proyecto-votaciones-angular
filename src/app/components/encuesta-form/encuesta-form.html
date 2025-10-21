@@ -1,0 +1,41 @@
+<h2>Crear Nueva Encuesta</h2>
+
+<form [formGroup]="encuestaForm" (ngSubmit)="onSubmit()">
+  <div class="form-group">
+    <label for="titulo">Título:</label>
+    <input type="text" id="titulo" formControlName="titulo" class="form-control">
+    
+    @if (encuestaForm.get('titulo')?.touched) {
+      @if (encuestaForm.get('titulo')?.hasError('required')) {
+        <div class="error">El título es requerido</div>
+      }
+      @if (encuestaForm.get('titulo')?.hasError('longitudMinima')) {
+        <div class="error">
+          Mínimo {{ encuestaForm.get('titulo')?.errors?.['longitudMinima']?.requerido }} caracteres
+        </div>
+      }
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="descripcion">Descripción:</label>
+    <input type="text" id="descripcion" formControlName="descripcion" class="form-control">
+    
+    @if (encuestaForm.get('descripcion')?.touched) {
+      @if (encuestaForm.get('descripcion')?.hasError('required')) {
+        <div class="error">La descripción es requerida</div>
+      }
+      @if (encuestaForm.get('descripcion')?.hasError('longitudMinima')) {
+        <div class="error">
+          Mínimo {{ encuestaForm.get('descripcion')?.errors?.['longitudMinima']?.requerido }} caracteres
+        </div>
+      }
+    }
+  </div>
+
+  <button type="submit" [disabled]="!encuestaForm.valid" class="btn btn-primary">
+    Crear Encuesta
+  </button>
+</form>
+
+<a routerLink="/encuestas" class="btn">Volver a Encuestas</a>

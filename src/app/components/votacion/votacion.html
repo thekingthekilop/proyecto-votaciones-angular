@@ -1,0 +1,23 @@
+<h1>Sistema de Votación</h1>
+
+@if ((encuestas$ | async)?.length === 0) {
+  <p>No hay encuestas para votar. Crea algunas primero.</p>
+}
+
+@for (encuesta of encuestas$ | async; track encuesta.id) {
+  <div class="votacion-item">
+    <h3>{{ encuesta.titulo }}</h3>
+    <p>{{ encuesta.descripcion }}</p>
+    
+    <div class="votacion-buttons">
+      <button (click)="votarPositivo(encuesta.id)" class="btn btn-success">
+        👍 {{ encuesta.votosPositivos }}
+      </button>
+      <button (click)="votarNegativo(encuesta.id)" class="btn btn-danger">
+        👎 {{ encuesta.votosNegativos }}
+      </button>
+    </div>
+  </div>
+}
+
+<a routerLink="/encuestas" class="btn">Volver a Encuestas</a>

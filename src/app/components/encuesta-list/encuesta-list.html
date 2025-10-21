@@ -1,0 +1,16 @@
+<h1>Lista de Encuestas</h1>
+
+<app-encuesta-form (encuestaCreada)="onEncuestaCreada($event)"></app-encuesta-form>
+
+@for (encuesta of encuestas$ | async; track encuesta.id) {
+  <div class="encuesta-item">
+    <h3>{{ encuesta.titulo }}</h3>
+    <p>{{ encuesta.descripcion }}</p>
+    <p>Votos: 👍 {{ encuesta.votosPositivos }} 👎 {{ encuesta.votosNegativos }}</p>
+    <button (click)="eliminarEncuesta(encuesta.id)">Eliminar</button>
+  </div>
+} @empty {
+  <p>No hay encuestas creadas.</p>
+}
+
+<a routerLink="/votar" class="btn">Ir a Votación</a>

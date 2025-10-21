@@ -1,0 +1,14 @@
+<!-- Requisito 3: Router outlet como enrutador raíz -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">Sistema de Votaciones</a>
+    <div class="navbar-nav">
+      <a class="nav-link" routerLink="/encuestas" routerLinkActive="active">Encuestas</a>
+      <a class="nav-link" routerLink="/nueva-encuesta" routerLinkActive="active">Crear Encuesta</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <router-outlet></router-outlet> <!-- Requisito 3: Router outlet -->
+</div>
